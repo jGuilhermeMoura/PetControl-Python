@@ -1,0 +1,1717 @@
+/* ==========================================================
+   PETCONTROL — DESIGN SYSTEM  ·  Sonhos de Pet
+   Controle centralizado de aparência para Streamlit.
+
+   COMO FUNCIONA
+   · Toda cor, tamanho, raio e sombra mora na seção 01 (:root).
+   · Da seção 02 em diante NÃO existe cor fixa: só var(--pc-*).
+   · Para trocar o visual do app inteiro, edite apenas a seção 01.
+
+   ÍNDICE
+   01 Painel central de cores e tamanhos
+   02 Aplicação e layout
+   03 Tipografia
+   04 Sidebar e marca
+   05 Campos de formulário
+   06 Listas suspensas e calendário
+   07 Botões
+   08 Sincronização SumUp
+   09 Métricas
+   10 Avisos
+   11 Abas e divisores
+   12 Seletor de dias (atendimentos)
+   13 Cartões de planos e pets
+   14 Status
+   15 Gráficos
+   16 Tabelas
+   17 Containers, expanders e extras
+   18 Relatório
+   19 Responsividade
+========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+
+/* ==========================================================
+   01. PAINEL CENTRAL DE CORES E TAMANHOS
+   Altere os valores desta seção para personalizar o sistema.
+========================================================== */
+
+:root {
+
+    /* FORÇA TEMA CLARO GERAL (evita fundo preto do sistema/navegador) */
+    color-scheme: light !important;
+
+    /* ---------- IDENTIDADE (cores do logo Sonhos de Pet) ---------- */
+
+    --pc-primary: #4CBBFF;
+    --pc-primary-hover: #29A9F0;
+    --pc-primary-strong: #0878B8;
+    --pc-primary-light: #E5F4FD;
+    --pc-primary-soft: #F2F9FE;
+    --pc-primary-selected: #D6EEFC;
+    --pc-primary-border: #A9DDF8;
+    --pc-primary-glow: rgba(76, 187, 255, 0.38);
+    --pc-sky: #AEE7FE;
+
+    --pc-accent: #F0A030;
+    --pc-accent-hover: #DE8E1E;
+    --pc-accent-light: #FFF3DE;
+    --pc-accent-text: #8A5200;
+    --pc-accent-glow: rgba(240, 160, 48, 0.09);
+    --pc-brown: #5A4030;
+
+    --pc-bg: #F2F8FC;
+    --pc-bg-glow: rgba(76, 187, 255, 0.15);
+    --pc-surface: #FFFFFF;
+    --pc-surface-soft: #F7FAFD;
+
+    --pc-text: #17283A;
+    --pc-text-secondary: #2F4152;
+    --pc-text-muted: #6B7A88;
+
+    --pc-border: #DCE6EE;
+    --pc-border-strong: #C5D3DE;
+    --pc-divider: #D3DFE9;
+
+    /* ---------- TIPOGRAFIA GERAL ---------- */
+
+    --pc-font-family: "Inter", "Segoe UI", sans-serif;
+    --pc-font-size: 1rem;
+    --pc-font-size-small: 0.9rem;
+    --pc-font-size-large: 1.15rem;
+    --pc-label-size: 0.9rem;
+
+    --pc-page-title-size: 2.6rem;
+    --pc-section-title-size: 1.4rem;
+    --pc-subtitle-size: 1.1rem;
+
+    --pc-font-weight-normal: 400;
+    --pc-font-weight-medium: 500;
+    --pc-font-weight-semibold: 600;
+    --pc-font-weight-bold: 700;
+
+    /* ---------- SIDEBAR ---------- */
+
+    --pc-sidebar-bg: #FFFFFF;
+    --pc-sidebar-width: 280px;
+    --pc-sidebar-text: #4A5B6A;
+    --pc-sidebar-text-hover: #0878B8;
+    --pc-sidebar-text-selected: #0878B8;
+    --pc-sidebar-bg-hover: #F0F8FD;
+    --pc-sidebar-bg-selected: #DDF2FF;
+    --pc-sidebar-accent: #4CBBFF;
+
+    --pc-sidebar-font-size: 1rem;
+    --pc-sidebar-brand-size: 1.9rem;
+
+    /* ---------- AVISOS E MENSAGENS ---------- */
+
+    --pc-notice-bg: #4CBBFF;
+    --pc-notice-text: #0B2536;
+    --pc-notice-border: #29A9F0;
+
+    --pc-success-bg: #EAF7F0;
+    --pc-success-text: #176B49;
+    --pc-success-border: #B8E3CB;
+
+    --pc-warning-bg: #FFF3DE;
+    --pc-warning-text: #8A5200;
+    --pc-warning-border: #F3D49A;
+
+    --pc-error-bg: #FFF0F0;
+    --pc-error-text: #A83232;
+    --pc-error-border: #F0C2C2;
+
+    /* ---------- TEXTOS DOS INDICADORES ---------- */
+
+    --pc-indicator-label-color: #5B6B79;
+    --pc-indicator-label-size: 0.88rem;
+
+    --pc-indicator-value-color: #17283A;
+    --pc-indicator-value-size: 1.9rem;
+
+    /* ---------- CAMPOS DE FORMULÁRIO E SELEÇÃO ---------- */
+
+    --pc-input-bg: #FFFFFF;
+    --pc-input-text: #17283A;
+    --pc-input-placeholder: #8C99A6;
+    --pc-input-border: #D3DFE9;
+    --pc-input-border-hover: #A9DDF8;
+    --pc-input-border-focus: #4CBBFF;
+    --pc-input-focus-shadow: rgba(76, 187, 255, 0.22);
+
+    --pc-input-font-size: 0.96rem;
+    --pc-input-radius: 12px;
+    --pc-input-height: 44px;
+
+
+    /* ---------- BOTÕES DE CADASTRO (principais) ---------- */
+
+    --pc-register-bg: #4CBBFF;
+    --pc-register-text: #0B2536;
+    --pc-register-border: #4CBBFF;
+
+    --pc-register-hover-bg: #29A9F0;
+    --pc-register-hover-text: #0B2536;
+    --pc-register-hover-border: #29A9F0;
+
+    /* ---------- BOTÕES SECUNDÁRIOS ---------- */
+
+    --pc-button-bg: #FFFFFF;
+    --pc-button-text: #17283A;
+    --pc-button-border: #D3DFE9;
+
+    --pc-button-hover-bg: #F0F8FD;
+    --pc-button-hover-text: #0878B8;
+    --pc-button-hover-border: #4CBBFF;
+
+    /* ---------- SINCRONIZAÇÃO SUMUP ---------- */
+
+    --pc-sync-bg: #4CBBFF;
+    --pc-sync-text: #0B2536;
+    --pc-sync-border: #4CBBFF;
+
+    --pc-sync-hover-bg: #29A9F0;
+    --pc-sync-hover-text: #0B2536;
+    --pc-sync-hover-border: #29A9F0;
+
+    --pc-sync-selected-bg: #D6EEFC;
+    --pc-sync-selected-text: #0878B8;
+    --pc-sync-selected-border: #168ACB;
+
+    /* ---------- ABAS E SELETORES DE MÓDULO ---------- */
+
+    --pc-tab-text: #5B6B79;
+    --pc-tab-text-hover: #0878B8;
+    --pc-tab-text-selected: #0878B8;
+    --pc-tab-indicator: #4CBBFF;
+    --pc-tab-bg-selected: transparent;
+
+    --pc-tab-bg: transparent;
+    --pc-tab-hover-text: #0878B8;
+    --pc-tab-hover-bg: #F0F8FD;
+    --pc-tab-selected-text: #0878B8;
+    --pc-tab-selected-bg: transparent;
+
+    /* ---------- SELETORES DE DATA — ATENDIMENTOS ---------- */
+
+    --pc-date-bg: #FFFFFF;
+    --pc-date-text: #17283A;
+    --pc-date-border: #D3DFE9;
+
+    --pc-date-hover-bg: #E5F4FD;
+    --pc-date-hover-text: #0878B8;
+    --pc-date-hover-border: #4CBBFF;
+
+    --pc-date-selected-bg: #4CBBFF;
+    --pc-date-selected-text: #0B2536;
+    --pc-date-selected-border: #4CBBFF;
+
+    --pc-date-font-size: 0.95rem;
+
+    /* ---------- SELETORES DE DATA — PADRÃO GLOBAL ---------- */
+
+    --pc-date-field-bg: #FFFFFF;
+    --pc-date-field-text: #17283A;
+    --pc-date-field-border: #D3DFE9;
+    --pc-date-field-focus: #4CBBFF;
+
+    --pc-calendar-bg: #FFFFFF;
+    --pc-calendar-text: #17283A;
+    --pc-calendar-muted: #8C99A6;
+    --pc-calendar-border: #DCE6EE;
+
+    --pc-calendar-hover-bg: #E5F4FD;
+    --pc-calendar-hover-text: #0878B8;
+
+    --pc-calendar-selected-bg: #4CBBFF;
+    --pc-calendar-selected-text: #0B2536;
+
+    --pc-calendar-today-border: #0878B8;
+
+    /* ---------- TABELAS E PLANILHAS ---------- */
+
+    --pc-table-bg: #FFFFFF;
+    --pc-table-header-bg: #EAF4FA;
+    --pc-table-header-text: #17283A;
+    --pc-table-text: #32455A;
+    --pc-table-border: #E3EBF1;
+    --pc-table-border-strong: #C5D3DE;
+    --pc-table-row-hover: #F0F8FD;
+    --pc-table-row-alternate: #F7FAFD;
+
+    /* ---------- STATUS ---------- */
+
+    --pc-status-scheduled-bg: #E5F4FD;
+    --pc-status-scheduled-text: #0878B8;
+
+    --pc-status-progress-bg: #FFF3DE;
+    --pc-status-progress-text: #8A5200;
+
+    --pc-status-completed-bg: #EAF7F0;
+    --pc-status-completed-text: #176B49;
+
+    --pc-status-cancelled-bg: #FFF0F0;
+    --pc-status-cancelled-text: #A83232;
+
+    /* ---------- GRÁFICOS ---------- */
+
+    --pc-chart-bg: #F4F6F9;
+    --pc-chart-plot-bg: #F4F6F9;
+    --pc-chart-text: #202A33;
+    --pc-chart-primary: #4CBBFF;
+    --pc-chart-grid: #DCE4EA;
+    --pc-chart-axis: #C8D4DD;
+    --pc-chart-hover-bg: #FFFFFF;
+    --pc-chart-hover-border: #4CBBFF;
+
+    /* ---------- COMPONENTES ---------- */
+
+    --pc-radius-sm: 10px;
+    --pc-radius-md: 12px;
+    --pc-radius: 14px;
+    --pc-radius-lg: 18px;
+
+    --pc-shadow-xs: 0 1px 2px rgba(23, 40, 58, 0.05);
+    --pc-shadow: 0 1px 2px rgba(23, 40, 58, 0.04), 0 4px 14px rgba(23, 40, 58, 0.05);
+    --pc-shadow-hover: 0 10px 28px rgba(23, 40, 58, 0.11);
+    --pc-shadow-sidebar: 4px 0 24px rgba(23, 40, 58, 0.04);
+
+    --pc-transition: 0.18s ease;
+
+    --pc-scrollbar: #C5D3DE;
+    --pc-scrollbar-hover: #9FB3C3;
+
+    /* ---------- CARTÕES DE PLANOS E PETS ---------- */
+
+    --pc-record-bg: #FFFFFF;
+    --pc-record-text: #17283A;
+    --pc-record-secondary: #5B6B79;
+    --pc-record-border: #DCE6EE;
+    --pc-record-hover-bg: #F7FAFD;
+    --pc-record-hover-border: #4CBBFF;
+
+    /* ---------- CAMPOS DE SELEÇÃO DA AGENDA ---------- */
+
+    --pc-field-bg: #FFFFFF;
+    --pc-field-text: #17283A;
+    --pc-field-border: #D3DFE9;
+
+    /* ---------- MÉTRICAS DO RELATÓRIO ---------- */
+
+    --pc-metric-bg: #FFFFFF;
+    --pc-metric-border: #DCE6EE;
+    --pc-metric-label: #5B6B79;
+    --pc-metric-label-size: 0.88rem;
+    --pc-metric-value: #17283A;
+    --pc-metric-value-size: 1.9rem;
+
+    /* ---------- AVISOS DO RELATÓRIO ---------- */
+
+    --pc-info-bg: #E5F4FD;
+    --pc-info-text: #0878B8;
+    --pc-info-border: #A9DDF8;
+}
+
+
+/* ==========================================================
+   02. APLICAÇÃO E LAYOUT
+========================================================== */
+
+html,
+body {
+    background: var(--pc-bg);
+    color-scheme: light !important;
+}
+
+.stApp {
+    background:
+        radial-gradient(900px 420px at 92% -8%, var(--pc-bg-glow), transparent 70%),
+        radial-gradient(700px 360px at -6% 108%, var(--pc-accent-glow), transparent 70%),
+        var(--pc-bg);
+    background-attachment: fixed;
+    color: var(--pc-text);
+    font-family: var(--pc-font-family);
+    font-size: var(--pc-font-size);
+    color-scheme: light !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.stApp [data-testid="stAppViewContainer"],
+.stApp [data-testid="stMain"],
+.stApp [data-testid="stMainBlockContainer"] {
+    background: transparent;
+    color: var(--pc-text);
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stToolbar"] {
+    right: 1rem;
+}
+
+.stApp [data-testid="stMainBlockContainer"],
+.main .block-container {
+    max-width: 1600px;
+    padding: 2.4rem 3rem 4rem;
+}
+
+::selection {
+    background: var(--pc-primary-selected);
+    color: var(--pc-text);
+}
+
+/* Foco por teclado (acessibilidade) */
+
+button:focus-visible,
+a:focus-visible,
+[role="tab"]:focus-visible {
+    outline: 2px solid var(--pc-primary);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   03. TIPOGRAFIA GLOBAL
+========================================================== */
+
+.stApp,
+.stApp input,
+.stApp textarea,
+.stApp button,
+.stApp select {
+    font-family: var(--pc-font-family);
+}
+
+.stApp p,
+.stApp [data-testid="stMarkdownContainer"] p {
+    color: var(--pc-text-secondary);
+    font-size: var(--pc-font-size);
+    line-height: 1.6;
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp h5,
+.stApp h6 {
+    color: var(--pc-text);
+    font-weight: var(--pc-font-weight-bold);
+    letter-spacing: -0.03em;
+}
+
+.stApp h1 {
+    font-size: var(--pc-page-title-size);
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+}
+
+/* Detalhe sob o título da página */
+.stApp h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 5px;
+    margin-top: 0.55rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pc-primary), var(--pc-sky));
+}
+
+.stApp h2 {
+    font-size: var(--pc-section-title-size);
+}
+
+.stApp h3 {
+    font-size: 1.2rem;
+}
+
+.stApp small,
+[data-testid="stCaptionContainer"] {
+    color: var(--pc-text-muted);
+}
+
+.stApp a {
+    color: var(--pc-primary-strong);
+}
+
+.pc-subtitle {
+    color: var(--pc-text-muted);
+    font-size: var(--pc-subtitle-size);
+}
+
+
+/* ==========================================================
+   04. SIDEBAR E MARCA
+========================================================== */
+
+[data-testid="stSidebar"] {
+    background: var(--pc-sidebar-bg);
+    border-right: 1px solid var(--pc-border);
+    box-shadow: var(--pc-shadow-sidebar);
+    min-width: var(--pc-sidebar-width);
+    max-width: var(--pc-sidebar-width);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding: 1.5rem 1rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.35rem;
+}
+
+.brand-container {
+    margin-bottom: 1.2rem;
+    padding: 1rem 0.95rem 1.15rem;
+    border: 1px solid var(--pc-primary-border);
+    border-radius: var(--pc-radius-lg);
+    background: linear-gradient(135deg, var(--pc-primary-light) 0%, var(--pc-surface) 100%);
+}
+
+.brand-name {
+    color: var(--pc-text);
+    font-size: var(--pc-sidebar-brand-size);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.brand-subtitle {
+    color: var(--pc-primary-strong);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-top: 6px;
+    text-transform: uppercase;
+}
+
+.menu-label {
+    color: var(--pc-text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 0.4rem 0.75rem 0.6rem;
+    text-transform: uppercase;
+}
+
+[data-testid="stSidebar"] .stButton {
+    margin-bottom: 4px;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--pc-radius-md);
+    background: transparent;
+    box-shadow: none;
+    color: var(--pc-sidebar-text);
+    font-size: var(--pc-sidebar-font-size);
+    font-weight: var(--pc-font-weight-semibold);
+    text-align: left;
+    justify-content: flex-start;
+    transition: all var(--pc-transition);
+}
+
+[data-testid="stSidebar"] .stButton > button p {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: var(--pc-sidebar-bg-hover);
+    border-color: transparent;
+    color: var(--pc-sidebar-text-hover);
+    transform: translateX(3px);
+}
+
+/* Item selecionado (botão primary) */
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"],
+[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] {
+    background: var(--pc-sidebar-bg-selected) !important;
+    border: 1px solid var(--pc-primary-border) !important;
+    box-shadow: inset 4px 0 0 var(--pc-sidebar-accent) !important;
+    color: var(--pc-sidebar-text-selected) !important;
+    font-weight: var(--pc-font-weight-bold);
+    transform: none;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"] p,
+[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] p {
+    color: var(--pc-sidebar-text-selected) !important;
+    font-weight: var(--pc-font-weight-bold) !important;
+}
+
+
+/* ==========================================================
+   05. CAMPOS DE FORMULÁRIO
+
+   REGRA DE OURO (não altere sem entender o porquê):
+
+   · O FUNDO é pintado APENAS no wrapper externo do widget
+     (`[data-testid="stTextInput"] > div:not([data-testid="stWidgetLabel"])`)
+     e no <input>/<textarea> reais.
+   · NUNCA use o seletor universal (`*`) com `background-color` dentro
+     dos containers de widget: o BaseWeb/React Aria pinta um wrapper
+     interno por cima do <input> no estado :focus, e o `!important`
+     do `*` sobrescreve essa pintura de foco, deixando branco-sobre-branco
+     (texto invisível enquanto se digita). Esse era exatamente o bug.
+   · O texto (`color`, `-webkit-text-fill-color`, `caret-color`) é
+     aplicado no <input>/<textarea> reais — que é onde o glifo é
+     renderizado.
+========================================================== */
+
+[data-testid="stForm"] {
+    background: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius-lg);
+    box-shadow: var(--pc-shadow);
+    padding: 1.6rem;
+}
+
+[data-baseweb="checkbox"],
+[data-baseweb="radio"] {
+    color: var(--pc-text);
+    font-size: var(--pc-font-size);
+}
+
+/* ---- 1) Rótulos: sem caixa branca, direto sobre o fundo da página ---- */
+
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] *,
+.stTextInput label,
+.stNumberInput label,
+.stTextArea label,
+.stSelectbox label,
+.stDateInput label,
+.stTimeInput label,
+.stMultiSelect label {
+    background-color: transparent !important;
+    color: var(--pc-text) !important;
+    font-size: var(--pc-label-size);
+    font-weight: var(--pc-font-weight-semibold);
+}
+
+[data-testid="stWidgetLabel"] {
+    margin-bottom: 0.3rem;
+}
+
+/* ---- 2) Caixa do campo: borda, cantos e foco ---- */
+
+[data-testid="stTextInput"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stNumberInput"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stTextArea"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stMultiSelect"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stDateInput"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stTimeInput"] > div:not([data-testid="stWidgetLabel"]) {
+    border: 1px solid var(--pc-input-border) !important;
+    border-radius: var(--pc-input-radius) !important;
+    min-height: var(--pc-input-height);
+    overflow: hidden;
+    transition: border-color var(--pc-transition), box-shadow var(--pc-transition);
+}
+
+[data-testid="stTextArea"] > div:not([data-testid="stWidgetLabel"]) {
+    min-height: 110px;
+}
+
+[data-testid="stTextInput"] > div:not([data-testid="stWidgetLabel"]):hover,
+[data-testid="stNumberInput"] > div:not([data-testid="stWidgetLabel"]):hover,
+[data-testid="stTextArea"] > div:not([data-testid="stWidgetLabel"]):hover,
+[data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]):hover,
+[data-testid="stMultiSelect"] > div:not([data-testid="stWidgetLabel"]):hover,
+[data-testid="stDateInput"] > div:not([data-testid="stWidgetLabel"]):hover,
+[data-testid="stTimeInput"] > div:not([data-testid="stWidgetLabel"]):hover {
+    border-color: var(--pc-input-border-hover) !important;
+}
+
+[data-testid="stTextInput"] > div:not([data-testid="stWidgetLabel"]):focus-within,
+[data-testid="stNumberInput"] > div:not([data-testid="stWidgetLabel"]):focus-within,
+[data-testid="stTextArea"] > div:not([data-testid="stWidgetLabel"]):focus-within,
+[data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]):focus-within,
+[data-testid="stMultiSelect"] > div:not([data-testid="stWidgetLabel"]):focus-within,
+[data-testid="stDateInput"] > div:not([data-testid="stWidgetLabel"]):focus-within,
+[data-testid="stTimeInput"] > div:not([data-testid="stWidgetLabel"]):focus-within {
+    border-color: var(--pc-input-border-focus) !important;
+    box-shadow: 0 0 0 3px var(--pc-input-focus-shadow) !important;
+}
+
+/* Campo de data: borda com as variáveis próprias */
+
+[data-testid="stDateInput"] > div:not([data-testid="stWidgetLabel"]) {
+    border-color: var(--pc-date-field-border) !important;
+}
+
+[data-testid="stDateInput"] > div:not([data-testid="stWidgetLabel"]):focus-within {
+    border-color: var(--pc-date-field-focus) !important;
+}
+
+/* ---- 3) <input> e <textarea> internos: texto e fundo no elemento real ---- */
+
+/* Seletor direto dos widgets */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stSelectbox"] input,
+[data-testid="stMultiSelect"] input,
+[data-testid="stDateInput"] input,
+[data-testid="stTimeInput"] input {
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--pc-input-text) !important;
+    -webkit-text-fill-color: var(--pc-input-text) !important;
+    caret-color: var(--pc-input-text) !important;
+    font-size: var(--pc-input-font-size);
+    color-scheme: light !important;
+    background-color: var(--pc-input-bg) !important;
+    opacity: 1 !important;
+}
+
+/* BaseWeb interno: garante o texto escuro no <input> real, SEM pintar o wrapper com * */
+[data-baseweb="input"],
+[data-baseweb="textarea"] {
+    color: var(--pc-input-text) !important;
+    caret-color: var(--pc-input-text) !important;
+    background-color: transparent !important; /* O fundo real fica no <input> */
+    color-scheme: light !important;
+}
+
+/* Qualquer input/textarea dentro do .stApp */
+.stApp input,
+.stApp textarea,
+.stApp select {
+    color: var(--pc-input-text) !important;
+    -webkit-text-fill-color: var(--pc-input-text) !important;
+    caret-color: var(--pc-input-text) !important;
+    background-color: var(--pc-input-bg) !important;
+    color-scheme: light !important;
+}
+
+/* Estados de foco/ativo: foco visual fica no wrapper, texto fica no <input> */
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus,
+[data-testid="stTextArea"] textarea:focus,
+[data-testid="stSelectbox"] input:focus,
+[data-testid="stMultiSelect"] input:focus,
+[data-testid="stDateInput"] input:focus,
+[data-testid="stTimeInput"] input:focus,
+[data-testid="stTextInput"] input:active,
+[data-testid="stTextArea"] textarea:active,
+.stApp input:focus,
+.stApp textarea:focus,
+.stApp select:focus {
+    color: var(--pc-input-text) !important;
+    -webkit-text-fill-color: var(--pc-input-text) !important;
+    caret-color: var(--pc-input-text) !important;
+    background-color: var(--pc-input-bg) !important;
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Previne preenchimento automático do navegador de pintar fundo/texto */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+    color: var(--pc-input-text) !important;
+    caret-color: var(--pc-input-text) !important;
+    background-color: var(--pc-input-bg) !important;
+    -webkit-text-fill-color: var(--pc-input-text) !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+[data-testid="stTextArea"] textarea {
+    min-height: 110px;
+    padding-top: 0.7rem;
+}
+
+[data-testid="stTextInput"] input::placeholder,
+[data-testid="stNumberInput"] input::placeholder,
+[data-testid="stTextArea"] textarea::placeholder,
+[data-testid="stSelectbox"] input::placeholder,
+[data-testid="stMultiSelect"] input::placeholder,
+[data-testid="stDateInput"] input::placeholder,
+[data-testid="stTimeInput"] input::placeholder {
+    color: var(--pc-input-placeholder) !important;
+    opacity: 1;
+}
+
+/* Setas e ícones dos campos */
+
+[data-testid="stSelectbox"] svg,
+[data-testid="stMultiSelect"] svg,
+[data-testid="stDateInput"] svg,
+[data-testid="stTimeInput"] svg {
+    color: var(--pc-text-muted) !important;
+    fill: var(--pc-text-muted) !important;
+}
+
+/* Botões de + e − do campo numérico */
+
+[data-testid="stNumberInput"] button {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--pc-text) !important;
+}
+
+[data-testid="stNumberInput"] button:hover {
+    background-color: var(--pc-primary-light) !important;
+    color: var(--pc-primary-strong) !important;
+}
+
+[data-testid="stNumberInput"] button svg {
+    color: inherit !important;
+    fill: currentColor !important;
+}
+
+/* Itens escolhidos no multiselect (chips) */
+
+[data-testid="stMultiSelect"] [data-baseweb="tag"] {
+    border: 1px solid var(--pc-primary-border) !important;
+    border-radius: var(--pc-radius-sm) !important;
+}
+
+[data-testid="stMultiSelect"] [data-baseweb="tag"],
+[data-testid="stMultiSelect"] [data-baseweb="tag"] * {
+    background-color: var(--pc-primary-light) !important;
+    color: var(--pc-primary-strong) !important;
+    fill: var(--pc-primary-strong) !important;
+    font-weight: var(--pc-font-weight-semibold);
+}
+
+
+/* ==========================================================
+   06. LISTAS SUSPENSAS E CALENDÁRIO
+========================================================== */
+
+[data-baseweb="popover"] {
+    color-scheme: light !important;
+}
+
+[data-baseweb="popover"] > div {
+    background: var(--pc-surface) !important;
+    border: 1px solid var(--pc-border) !important;
+    border-radius: var(--pc-radius-md) !important;
+    box-shadow: var(--pc-shadow-hover) !important;
+    color: var(--pc-text) !important;
+}
+
+[data-baseweb="menu"],
+[data-baseweb="popover"] [role="listbox"] {
+    background: var(--pc-surface) !important;
+}
+
+[data-baseweb="menu"] li,
+[data-baseweb="popover"] [role="option"] {
+    background: var(--pc-surface) !important;
+    color: var(--pc-text) !important;
+    transition: background var(--pc-transition), color var(--pc-transition);
+}
+
+[data-baseweb="menu"] li:hover,
+[data-baseweb="popover"] [role="option"]:hover {
+    background: var(--pc-primary-light) !important;
+    color: var(--pc-primary-strong) !important;
+}
+
+[data-baseweb="menu"] li[aria-selected="true"],
+[data-baseweb="popover"] [role="option"][aria-selected="true"] {
+    background: var(--pc-primary-selected) !important;
+    color: var(--pc-primary-strong) !important;
+    font-weight: var(--pc-font-weight-semibold);
+}
+
+/* Listas de opções (qualquer versão do Streamlit) */
+
+[role="listbox"],
+[role="listbox"] * {
+    background-color: var(--pc-surface) !important;
+    color: var(--pc-text) !important;
+}
+
+[role="listbox"] [role="option"]:hover,
+[role="listbox"] [role="option"]:hover *,
+[role="listbox"] [role="option"][aria-selected="true"],
+[role="listbox"] [role="option"][aria-selected="true"] * {
+    background-color: var(--pc-primary-light) !important;
+    color: var(--pc-primary-strong) !important;
+}
+
+/* Calendário em versões novas do Streamlit (testid próprio) */
+
+[data-testid="stDateInputCalendar"],
+[data-testid="stDateInputCalendar"] * {
+    background-color: var(--pc-calendar-bg) !important;
+    color: var(--pc-calendar-text) !important;
+    color-scheme: light !important;
+}
+
+[data-testid="stDateInputCalendar"] [role="gridcell"]:hover,
+[data-testid="stDateInputCalendar"] [role="gridcell"]:hover *,
+[data-testid="stDateInputCalendar"] button:hover,
+[data-testid="stDateInputCalendar"] button:hover * {
+    background-color: var(--pc-calendar-hover-bg) !important;
+    color: var(--pc-calendar-hover-text) !important;
+}
+
+[data-testid="stDateInputCalendar"] [aria-selected="true"],
+[data-testid="stDateInputCalendar"] [aria-selected="true"] * {
+    background-color: var(--pc-calendar-selected-bg) !important;
+    color: var(--pc-calendar-selected-text) !important;
+    font-weight: var(--pc-font-weight-bold);
+}
+
+/* Calendário (st.date_input) */
+
+[data-baseweb="calendar"],
+[data-baseweb="datepicker"] {
+    background: var(--pc-calendar-bg) !important;
+    border-radius: var(--pc-radius-md);
+    color: var(--pc-calendar-text) !important;
+    color-scheme: light !important;
+}
+
+[data-baseweb="calendar"] *,
+[data-baseweb="datepicker"] * {
+    background: transparent;
+    color: var(--pc-calendar-text) !important;
+}
+
+/* Dias da semana */
+
+[data-baseweb="calendar"] [role="columnheader"] {
+    color: var(--pc-calendar-muted) !important;
+    font-weight: var(--pc-font-weight-semibold);
+}
+
+/* Dias e botões de navegação */
+
+[data-baseweb="calendar"] [role="gridcell"],
+[data-baseweb="calendar"] [role="gridcell"] > div,
+[data-baseweb="calendar"] button {
+    border-radius: 8px !important;
+}
+
+[data-baseweb="calendar"] [role="gridcell"]:hover,
+[data-baseweb="calendar"] [role="gridcell"]:hover > div,
+[data-baseweb="calendar"] button:hover {
+    background: var(--pc-calendar-hover-bg) !important;
+    color: var(--pc-calendar-hover-text) !important;
+}
+
+/* Dia selecionado */
+
+[data-baseweb="calendar"] [aria-selected="true"],
+[data-baseweb="calendar"] [aria-selected="true"] > div,
+[data-baseweb="calendar"] button[aria-pressed="true"] {
+    background: var(--pc-calendar-selected-bg) !important;
+    color: var(--pc-calendar-selected-text) !important;
+    font-weight: var(--pc-font-weight-bold);
+}
+
+/* Dia atual */
+
+[data-baseweb="calendar"] [aria-current="date"] {
+    border: 1px solid var(--pc-calendar-today-border) !important;
+}
+
+/* Borda da janela do calendário */
+
+[data-baseweb="popover"]:has([data-baseweb="calendar"]) > div {
+    border-color: var(--pc-calendar-border) !important;
+}
+
+/* Dias desabilitados */
+
+[data-baseweb="calendar"] [aria-disabled="true"] {
+    color: var(--pc-calendar-muted) !important;
+    opacity: 0.5;
+}
+
+
+/* ==========================================================
+   07. BOTÕES GERAIS
+========================================================== */
+
+/* Botões secundários */
+
+.stMain .stButton > button,
+.stMain .stFormSubmitButton > button,
+.stMain .stDownloadButton > button {
+    min-height: var(--pc-input-height);
+    padding: 0.55rem 1.2rem;
+    border: 1px solid var(--pc-button-border);
+    border-radius: var(--pc-radius-md);
+    background: var(--pc-button-bg);
+    box-shadow: var(--pc-shadow-xs);
+    color: var(--pc-button-text);
+    font-size: 0.94rem;
+    font-weight: var(--pc-font-weight-semibold);
+    transition: all var(--pc-transition);
+}
+
+.stMain .stButton > button p,
+.stMain .stFormSubmitButton > button p,
+.stMain .stDownloadButton > button p {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+}
+
+.stMain .stButton > button:hover,
+.stMain .stFormSubmitButton > button:hover,
+.stMain .stDownloadButton > button:hover {
+    background: var(--pc-button-hover-bg);
+    border-color: var(--pc-button-hover-border);
+    box-shadow: var(--pc-shadow);
+    color: var(--pc-button-hover-text);
+    transform: translateY(-1px);
+}
+
+.stMain .stButton > button:active,
+.stMain .stFormSubmitButton > button:active,
+.stMain .stDownloadButton > button:active {
+    transform: translateY(0);
+}
+
+.stMain .stButton > button:disabled,
+.stMain .stFormSubmitButton > button:disabled,
+.stMain .stDownloadButton > button:disabled {
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+
+/* Botões principais: cadastros, salvar, confirmar */
+
+.stMain .stButton > button[kind="primary"],
+.stMain .stButton > button[data-testid="stBaseButton-primary"],
+.stMain .stFormSubmitButton > button[kind="primary"],
+.stMain .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"],
+.stMain .stDownloadButton > button[kind="primary"] {
+    background: var(--pc-register-bg) !important;
+    border: 1px solid var(--pc-register-border) !important;
+    box-shadow: 0 6px 16px var(--pc-primary-glow) !important;
+    color: var(--pc-register-text) !important;
+    font-weight: var(--pc-font-weight-bold);
+}
+
+.stMain .stButton > button[kind="primary"]:hover,
+.stMain .stButton > button[data-testid="stBaseButton-primary"]:hover,
+.stMain .stFormSubmitButton > button[kind="primary"]:hover,
+.stMain .stFormSubmitButton > button[data-testid="stBaseButton-primaryFormSubmit"]:hover,
+.stMain .stDownloadButton > button[kind="primary"]:hover {
+    background: var(--pc-register-hover-bg) !important;
+    border-color: var(--pc-register-hover-border) !important;
+    box-shadow: 0 10px 24px var(--pc-primary-glow) !important;
+    color: var(--pc-register-hover-text) !important;
+}
+
+/* Botão "
+" padronizado (container com key="cadastrar_plano") */
+
+.st-key-cadastrar_plano .stButton > button {
+    background: var(--pc-register-bg) !important;
+    border: 1px solid var(--pc-register-border) !important;
+    box-shadow: 0 6px 16px var(--pc-primary-glow) !important;
+    color: var(--pc-register-text) !important;
+    font-weight: var(--pc-font-weight-bold) !important;
+}
+
+.st-key-cadastrar_plano .stButton > button:hover {
+    background: var(--pc-register-hover-bg) !important;
+    border-color: var(--pc-register-hover-border) !important;
+    color: var(--pc-register-hover-text) !important;
+}
+
+
+/* ==========================================================
+   08. SINCRONIZAÇÃO SUMUP
+   Aplique com um container com key "sumup_sync" ao redor do botão.
+========================================================== */
+
+.st-key-sumup_sync .stButton > button {
+    background: var(--pc-sync-bg) !important;
+    border: 1px solid var(--pc-sync-border) !important;
+    box-shadow: 0 6px 16px var(--pc-primary-glow) !important;
+    color: var(--pc-sync-text) !important;
+    font-weight: var(--pc-font-weight-bold);
+}
+
+.st-key-sumup_sync .stButton > button:hover {
+    background: var(--pc-sync-hover-bg) !important;
+    border-color: var(--pc-sync-hover-border) !important;
+    color: var(--pc-sync-hover-text) !important;
+}
+
+.st-key-sumup_sync .stButton > button:active {
+    background: var(--pc-sync-selected-bg) !important;
+    border-color: var(--pc-sync-selected-border) !important;
+    color: var(--pc-sync-selected-text) !important;
+}
+
+
+/* ==========================================================
+   09. MÉTRICAS E INDICADORES
+========================================================== */
+
+[data-testid="stMetric"] {
+    background: var(--pc-metric-bg);
+    border: 1px solid var(--pc-metric-border);
+    border-radius: var(--pc-radius-lg);
+    box-shadow: inset 0 3px 0 var(--pc-primary), var(--pc-shadow);
+    padding: 1.2rem 1.35rem;
+    transition: transform var(--pc-transition), box-shadow var(--pc-transition);
+}
+
+[data-testid="stMetric"]:hover {
+    box-shadow: inset 0 3px 0 var(--pc-primary), var(--pc-shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Texto acima do valor: Clientes cadastrados, Saldo etc. */
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    color: var(--pc-indicator-label-color) !important;
+    font-size: var(--pc-indicator-label-size) !important;
+    font-weight: var(--pc-font-weight-semibold) !important;
+}
+
+/* Valor: quantidade de pets, saldo, vendas etc. */
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div {
+    color: var(--pc-indicator-value-color) !important;
+    font-size: var(--pc-indicator-value-size) !important;
+    font-weight: var(--pc-font-weight-bold) !important;
+    letter-spacing: -0.03em;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================================
+   10. AVISOS E CAIXAS DE INFORMAÇÃO
+   Padrão = aviso informativo. Sucesso, atenção e erro sobrescrevem.
+   Funciona com o atributo kind="..." e com as versões novas do Streamlit.
+========================================================== */
+
+[data-testid="stAlert"] {
+    background: var(--pc-notice-bg) !important;
+    border: 1px solid var(--pc-notice-border) !important;
+    border-radius: var(--pc-radius-md) !important;
+    box-shadow: var(--pc-shadow-xs);
+}
+
+/* O Streamlit pinta um container interno do aviso: fica transparente
+   para valer a cor do aviso (e não o fundo escuro do tema do sistema). */
+
+[data-testid="stAlert"] * {
+    background-color: transparent !important;
+    color: var(--pc-notice-text) !important;
+}
+
+[data-testid="stAlert"] svg {
+    fill: var(--pc-notice-text) !important;
+}
+
+/* Sucesso */
+
+[data-testid="stAlert"][kind="success"],
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) {
+    background: var(--pc-success-bg) !important;
+    border-color: var(--pc-success-border) !important;
+}
+
+[data-testid="stAlert"][kind="success"] *,
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) * {
+    color: var(--pc-success-text) !important;
+}
+
+[data-testid="stAlert"][kind="success"] svg,
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) svg {
+    fill: var(--pc-success-text) !important;
+}
+
+/* Atenção */
+
+[data-testid="stAlert"][kind="warning"],
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {
+    background: var(--pc-warning-bg) !important;
+    border-color: var(--pc-warning-border) !important;
+}
+
+[data-testid="stAlert"][kind="warning"] *,
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) * {
+    color: var(--pc-warning-text) !important;
+}
+
+[data-testid="stAlert"][kind="warning"] svg,
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) svg {
+    fill: var(--pc-warning-text) !important;
+}
+
+/* Erro */
+
+[data-testid="stAlert"][kind="error"],
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) {
+    background: var(--pc-error-bg) !important;
+    border-color: var(--pc-error-border) !important;
+}
+
+[data-testid="stAlert"][kind="error"] *,
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) * {
+    color: var(--pc-error-text) !important;
+}
+
+[data-testid="stAlert"][kind="error"] svg,
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) svg {
+    fill: var(--pc-error-text) !important;
+}
+
+/* Notificações flutuantes (st.toast) */
+
+[data-testid="stToast"] {
+    background: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius-md);
+    box-shadow: var(--pc-shadow-hover);
+    color: var(--pc-text);
+}
+
+
+/* ==========================================================
+   11. ABAS E DIVISORES DE NAVEGAÇÃO
+========================================================== */
+
+.stTabs [data-baseweb="tab-list"] {
+    border-bottom: 1px solid var(--pc-divider);
+    gap: 1.25rem;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: var(--pc-tab-bg) !important;
+    border-radius: var(--pc-radius-sm) var(--pc-radius-sm) 0 0;
+    color: var(--pc-tab-text) !important;
+    font-size: 0.96rem;
+    font-weight: var(--pc-font-weight-semibold);
+    padding: 0.75rem 0.6rem;
+    transition: all var(--pc-transition);
+}
+
+.stTabs [data-baseweb="tab"] p {
+    color: inherit !important;
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background: var(--pc-tab-hover-bg) !important;
+    color: var(--pc-tab-text-hover) !important;
+}
+
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background: var(--pc-tab-bg-selected) !important;
+    color: var(--pc-tab-text-selected) !important;
+    font-weight: var(--pc-font-weight-bold);
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background: var(--pc-tab-indicator) !important;
+    border-radius: 3px 3px 0 0;
+    height: 3px !important;
+}
+
+/* Linha do st.divider() */
+
+.stMain hr {
+    border: none !important;
+    border-top: 1px solid var(--pc-divider) !important;
+    margin: 1.5rem 0;
+}
+
+
+/* ==========================================================
+   12. SELETORES DE DATA — ATENDIMENTOS
+   Aplicação isolada no container com key "atendimento_dias".
+========================================================== */
+
+.st-key-atendimento_dias .stButton > button {
+    background: var(--pc-date-bg) !important;
+    border: 1px solid var(--pc-date-border) !important;
+    border-radius: var(--pc-radius-md);
+    box-shadow: none !important;
+    color: var(--pc-date-text) !important;
+    font-size: var(--pc-date-font-size);
+    font-weight: var(--pc-font-weight-semibold);
+    min-height: 48px;
+}
+
+.st-key-atendimento_dias .stButton > button:hover {
+    background: var(--pc-date-hover-bg) !important;
+    border-color: var(--pc-date-hover-border) !important;
+    color: var(--pc-date-hover-text) !important;
+}
+
+/* Dia selecionado: o botão precisa ser primary */
+
+.st-key-atendimento_dias .stButton > button[kind="primary"],
+.st-key-atendimento_dias .stButton > button[data-testid="stBaseButton-primary"] {
+    background: var(--pc-date-selected-bg) !important;
+    border-color: var(--pc-date-selected-border) !important;
+    box-shadow: 0 6px 16px var(--pc-primary-glow) !important;
+    color: var(--pc-date-selected-text) !important;
+    font-weight: var(--pc-font-weight-bold);
+}
+
+
+/* ==========================================================
+   13. CARTÕES DE PLANOS E PETS
+   Aplicação em containers com keys específicas.
+========================================================== */
+
+.st-key-plano_card,
+.st-key-pet_card {
+    background: var(--pc-record-bg);
+    border: 1px solid var(--pc-record-border);
+    border-radius: var(--pc-radius-lg);
+    box-shadow: inset 4px 0 0 var(--pc-primary-border), var(--pc-shadow);
+    color: var(--pc-record-text);
+    padding: 1.1rem 1.2rem;
+    transition: all var(--pc-transition);
+}
+
+.st-key-plano_card:hover,
+.st-key-pet_card:hover {
+    background: var(--pc-record-hover-bg);
+    border-color: var(--pc-record-hover-border);
+    box-shadow: inset 4px 0 0 var(--pc-primary), var(--pc-shadow-hover);
+    transform: translateY(-2px);
+}
+
+.st-key-plano_card p,
+.st-key-pet_card p {
+    color: var(--pc-record-secondary);
+}
+
+.st-key-plano_card h1,
+.st-key-plano_card h2,
+.st-key-plano_card h3,
+.st-key-pet_card h1,
+.st-key-pet_card h2,
+.st-key-pet_card h3 {
+    color: var(--pc-record-text);
+}
+
+
+/* ==========================================================
+   14. STATUS DOS ATENDIMENTOS
+   Use containers com key para separar os estados visualmente.
+========================================================== */
+
+.st-key-status_agendado {
+    background: var(--pc-status-scheduled-bg);
+    border-radius: var(--pc-radius-sm);
+    color: var(--pc-status-scheduled-text);
+    font-weight: var(--pc-font-weight-semibold);
+    padding: 0.3rem 0.7rem;
+}
+
+.st-key-status_andamento {
+    background: var(--pc-status-progress-bg);
+    border-radius: var(--pc-radius-sm);
+    color: var(--pc-status-progress-text);
+    font-weight: var(--pc-font-weight-semibold);
+    padding: 0.3rem 0.7rem;
+}
+
+.st-key-status_concluido {
+    background: var(--pc-status-completed-bg);
+    border-radius: var(--pc-radius-sm);
+    color: var(--pc-status-completed-text);
+    font-weight: var(--pc-font-weight-semibold);
+    padding: 0.3rem 0.7rem;
+}
+
+.st-key-status_cancelado {
+    background: var(--pc-status-cancelled-bg);
+    border-radius: var(--pc-radius-sm);
+    color: var(--pc-status-cancelled-text);
+    font-weight: var(--pc-font-weight-semibold);
+    padding: 0.3rem 0.7rem;
+}
+
+
+/* ==========================================================
+   15. GRÁFICOS
+   O conteúdo interno do Plotly é SVG/canvas: fundo, textos, eixos
+   e séries precisam receber as variáveis --pc-chart-* também no
+   código do gráfico.
+========================================================== */
+
+[data-testid="stPlotlyChart"] {
+    background: var(--pc-chart-bg);
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius-lg);
+    box-shadow: var(--pc-shadow);
+    overflow: hidden;
+    padding: 0.5rem;
+}
+
+
+/* ==========================================================
+   16. TABELAS (st.dataframe e st.table)
+========================================================== */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+.stDataFrame,
+.stTable {
+    background: var(--pc-table-bg) !important;
+    border: 1px solid var(--pc-table-border-strong) !important;
+    border-radius: var(--pc-radius) !important;
+    box-shadow: var(--pc-shadow) !important;
+    color-scheme: light !important;
+    overflow: hidden !important;
+}
+
+/* Remove o anel de foco azul padrão */
+
+[data-testid="stDataFrame"]:focus,
+[data-testid="stDataFrame"]:focus-within,
+[data-testid="stTable"]:focus,
+[data-testid="stTable"]:focus-within {
+    box-shadow: var(--pc-shadow) !important;
+    outline: none !important;
+}
+
+[data-testid="stDataFrame"] *,
+[data-testid="stTable"] *,
+.stDataFrame *,
+.stTable * {
+    color-scheme: light !important;
+}
+
+[data-testid="stTable"] table,
+[data-testid="stDataFrame"] table,
+.stTable table,
+.stDataFrame table {
+    background: var(--pc-table-bg) !important;
+    border-collapse: collapse !important;
+    width: 100% !important;
+}
+
+/* Cabeçalho */
+
+[data-testid="stTable"] th,
+[data-testid="stDataFrame"] th,
+.stTable th,
+.stDataFrame th,
+[data-testid="stDataFrame"] [role="columnheader"],
+[data-testid="stTable"] [role="columnheader"] {
+    background: var(--pc-table-header-bg) !important;
+    border-bottom: 2px solid var(--pc-primary-border) !important;
+    color: var(--pc-table-header-text) !important;
+    font-size: 0.78rem !important;
+    font-weight: var(--pc-font-weight-bold) !important;
+    letter-spacing: 0.05em;
+    padding: 0.8rem 1rem !important;
+    text-transform: uppercase;
+}
+
+/* Células */
+
+[data-testid="stTable"] td,
+[data-testid="stDataFrame"] td,
+.stTable td,
+.stDataFrame td,
+[data-testid="stDataFrame"] [role="cell"],
+[data-testid="stTable"] [role="cell"] {
+    background: var(--pc-table-bg) !important;
+    border-bottom: 1px solid var(--pc-table-border) !important;
+    color: var(--pc-table-text) !important;
+    font-size: 0.92rem !important;
+    padding: 0.7rem 1rem !important;
+}
+
+/* Linhas pares (zebra) */
+
+[data-testid="stTable"] tr:nth-child(even) td,
+[data-testid="stDataFrame"] tr:nth-child(even) td,
+.stTable tr:nth-child(even) td,
+.stDataFrame tr:nth-child(even) td {
+    background: var(--pc-table-row-alternate) !important;
+}
+
+/* Hover nas linhas */
+
+[data-testid="stTable"] tr:hover td,
+[data-testid="stDataFrame"] tr:hover td,
+.stTable tr:hover td,
+.stDataFrame tr:hover td {
+    background: var(--pc-table-row-hover) !important;
+}
+
+
+/* ==========================================================
+   17. CONTAINERS, EXPANDERS E EXTRAS
+========================================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius-lg);
+    box-shadow: var(--pc-shadow);
+}
+
+[data-testid="stExpander"] {
+    background: var(--pc-surface);
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius);
+    box-shadow: var(--pc-shadow-xs);
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--pc-text);
+    font-weight: var(--pc-font-weight-semibold);
+    padding: 0.8rem 1rem;
+    transition: background var(--pc-transition), color var(--pc-transition);
+}
+
+[data-testid="stExpander"] summary:hover {
+    background: var(--pc-primary-soft);
+    color: var(--pc-primary-strong);
+}
+
+/* Área de upload de arquivos */
+
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--pc-primary-soft);
+    border: 1.5px dashed var(--pc-primary-border);
+    border-radius: var(--pc-radius-md);
+    transition: all var(--pc-transition);
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    background: var(--pc-primary-light);
+    border-color: var(--pc-primary);
+}
+
+[data-testid="stSpinner"] {
+    color: var(--pc-primary);
+}
+
+/* Barra de rolagem */
+
+::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--pc-scrollbar);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--pc-scrollbar-hover);
+}
+
+
+/* ==========================================================
+   18. RELATÓRIO
+   Containers com key "relatorio_*". Abas, tabelas e campos já
+   herdam o estilo global; aqui ficam só os ajustes específicos.
+========================================================== */
+
+/* Métricas principais */
+
+.st-key-relatorio_metricas_principais [data-testid="stMetric"],
+.st-key-relatorio_metricas_vendas [data-testid="stMetric"],
+.st-key-relatorio_metricas_depositos [data-testid="stMetric"] {
+    background: var(--pc-metric-bg);
+    border: 1px solid var(--pc-metric-border);
+    border-radius: var(--pc-radius-lg);
+    padding: 1.1rem 1.25rem;
+}
+
+.st-key-relatorio_page [data-testid="stMetricLabel"],
+.st-key-relatorio_page [data-testid="stMetricLabel"] p {
+    color: var(--pc-metric-label) !important;
+    font-size: var(--pc-metric-label-size) !important;
+}
+
+.st-key-relatorio_page [data-testid="stMetricValue"],
+.st-key-relatorio_page [data-testid="stMetricValue"] div {
+    color: var(--pc-metric-value) !important;
+    font-size: var(--pc-metric-value-size) !important;
+}
+
+/* Campos de seleção da agenda (container com key "agenda_form") */
+
+.st-key-agenda_form [data-baseweb="select"] > div,
+.st-key-agenda_form [data-baseweb="input"],
+.st-key-agenda_form [data-baseweb="textarea"] {
+    background: var(--pc-field-bg) !important;
+    border-color: var(--pc-field-border) !important;
+}
+
+.st-key-agenda_form [data-baseweb="select"] > div:hover {
+    border-color: var(--pc-primary) !important;
+}
+
+.st-key-agenda_form [data-baseweb="select"] span,
+.st-key-agenda_form input,
+.st-key-agenda_form textarea {
+    color: var(--pc-field-text) !important;
+}
+
+/* Abas do relatório (variáveis próprias) */
+
+.st-key-relatorio_abas_principais button[data-baseweb="tab"],
+.st-key-relatorio_filtros_periodo button[data-baseweb="tab"] {
+    background: var(--pc-tab-bg) !important;
+}
+
+.st-key-relatorio_abas_principais button[data-baseweb="tab"]:hover,
+.st-key-relatorio_filtros_periodo button[data-baseweb="tab"]:hover {
+    background: var(--pc-tab-hover-bg) !important;
+    color: var(--pc-tab-hover-text) !important;
+}
+
+.st-key-relatorio_abas_principais button[data-baseweb="tab"][aria-selected="true"],
+.st-key-relatorio_filtros_periodo button[data-baseweb="tab"][aria-selected="true"] {
+    background: var(--pc-tab-selected-bg) !important;
+    color: var(--pc-tab-selected-text) !important;
+}
+
+/* Indicador inferior das abas do relatório */
+
+.st-key-relatorio_abas_principais [data-baseweb="tab-highlight"],
+.st-key-relatorio_filtros_periodo [data-baseweb="tab-highlight"] {
+    background: var(--pc-tab-indicator) !important;
+}
+
+/* Gráficos */
+
+.st-key-relatorio_grafico {
+    background: var(--pc-chart-bg);
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius-lg);
+    color: var(--pc-text);
+    padding: 1rem;
+}
+
+.st-key-relatorio_page [data-testid="stPlotlyChart"] {
+    background: var(--pc-chart-bg) !important;
+}
+
+/* Divisor do relatório */
+
+.st-key-relatorio_page hr {
+    border-color: var(--pc-divider) !important;
+}
+
+/* Avisos do relatório: sempre no estilo informativo claro */
+
+.st-key-relatorio_aviso [data-testid="stAlert"] {
+    background: var(--pc-info-bg) !important;
+    border: 1px solid var(--pc-info-border) !important;
+    border-radius: var(--pc-radius-md) !important;
+}
+
+.st-key-relatorio_aviso [data-testid="stAlert"] * {
+    color: var(--pc-info-text) !important;
+}
+
+.st-key-relatorio_aviso [data-testid="stAlert"] svg {
+    fill: var(--pc-info-text) !important;
+}
+
+
+/* ==========================================================
+   19. RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .stApp [data-testid="stMainBlockContainer"],
+    .main .block-container {
+        padding: 1.5rem 1.2rem 3rem;
+    }
+
+    [data-testid="stSidebar"] {
+        min-width: 250px;
+        max-width: 250px;
+    }
+
+    .brand-name {
+        font-size: 1.7rem;
+    }
+
+    .stApp h1 {
+        font-size: 1.8rem;
+    }
+
+    [data-testid="stForm"] {
+        padding: 1.1rem;
+    }
+
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] div {
+        font-size: 1.5rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+    animation: none !important;
+    transition: none !important;
+    }
+}
+
+
+/* ==========================================================
+   20. CORREÇÃO ESPECÍFICA: FUNDO DO FORMULÁRIO DE PLANOS
+========================================================== */
+.st-key-form_planos {
+    background-color: var(--pc-surface) !important;
+    border: 1px solid var(--pc-border) !important;
+    border-radius: var(--pc-radius-lg) !important;
+    box-shadow: var(--pc-shadow) !important;
+    padding: 1.6rem !important;
+}
+
+.st-key-form_planos [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-form_planos [class*="st-key-"] {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}

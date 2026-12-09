@@ -1,0 +1,21 @@
+# Credenciais
+.streamlit/secrets.toml
+.env
+
+# Bancos locais
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Streamlit
+.streamlit/cache/
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Sistema
+.DS_Store

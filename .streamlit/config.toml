@@ -1,0 +1,25 @@
+# ==========================================================
+# PETCONTROL — TEMA DO STREAMLIT
+#
+# Onde colocar: PetControl/.streamlit/config.toml
+# (a pasta .streamlit fica na raiz do projeto, ao lado do app.py)
+# Depois de salvar, PARE e inicie o Streamlit de novo.
+#
+# Este arquivo troca o tema na origem: campos, calendário, avisos,
+# lista de opções e dataframes passam a nascer claros, com o azul
+# do logo no lugar do vermelho padrão. O global.css só refina.
+# ==========================================================
+
+[theme]
+base = "light"
+primaryColor = "#4CBBFF"
+backgroundColor = "#F2F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#17283A"
+font = "sans serif"
+
+# Opcional, só para versões recentes do Streamlit.
+# Se aparecer aviso de "opção desconhecida" no terminal, apague estas linhas.
+# baseRadius = "large"
+# showWidgetBorder = true
+# borderColor = "#D3DFE9"
